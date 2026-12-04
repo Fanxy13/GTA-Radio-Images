@@ -123,17 +123,13 @@
     "path": "images/4/wktt.png",
     "source": "https://gta.fandom.com/wiki/File:WKTTRadio-GTAIV-Logo.png"
   },
-  "5/blaine-county-talk-radio": {
-    "path": "images/5/blaine-county-talk-radio.png",
+  "5/blaine-county-radio": {
+    "path": "images/5/blaine-county-radio.png",
     "source": "https://gta.fandom.com/wiki/File:BlaineCountyTalkRadio-GTAV-Logo.svg"
   },
-  "5/blonded-los-santos": {
-    "path": "images/5/blonded-los-santos.png",
+  "5/blonded-los-santos-97-8-fm": {
+    "path": "images/5/blonded-los-santos-97-8-fm.png",
     "source": "https://gta.fandom.com/wiki/File:BlondedLosSantos97.8FM-GTAV-Logo.svg"
-  },
-  "5/blue-ark": {
-    "path": "images/5/blue-ark.png",
-    "source": "https://gta.fandom.com/wiki/File:TheBlueArk-GTAV-Logo.svg"
   },
   "5/channel-x": {
     "path": "images/5/channel-x.png",
@@ -147,6 +143,10 @@
     "path": "images/5/flylo-fm.png",
     "source": "https://gta.fandom.com/wiki/File:FlyLoFM-GTAV-Logo.svg"
   },
+  "5/ifruit-radio": {
+    "path": "images/5/ifruit-radio.png",
+    "source": "https://gta.fandom.com/wiki/File:IFruitRadio-GTAO-Logo.svg"
+  },
   "5/kult-fm": {
     "path": "images/5/kult-fm.png",
     "source": "https://gta.fandom.com/wiki/File:KultFM-GTAO-Logo.svg"
@@ -159,9 +159,17 @@
     "path": "images/5/los-santos-underground-radio.png",
     "source": "https://gta.fandom.com/wiki/File:LSUR-GTAO-Logo.svg"
   },
+  "5/media-player": {
+    "path": "images/5/media-player.png",
+    "source": "custom"
+  },
   "5/motomami-los-santos": {
     "path": "images/5/motomami-los-santos.png",
     "source": "https://gta.fandom.com/wiki/File:MOTOMAMILosSantos-GTAOe-Logo.svg"
+  },
+  "5/music-locker-radio": {
+    "path": "images/5/music-locker-radio.png",
+    "source": "https://gta.fandom.com/wiki/File:MusicLockerRadio-GTAO-Logo.png"
   },
   "5/non-stop-pop-fm": {
     "path": "images/5/non-stop-pop-fm.png",
@@ -195,6 +203,10 @@
     "path": "images/5/still-slipping-los-santos.png",
     "source": "https://gta.fandom.com/wiki/File:StillSlippingLS-GTAO-Logo.svg"
   },
+  "5/the-blue-ark": {
+    "path": "images/5/the-blue-ark.png",
+    "source": "https://gta.fandom.com/wiki/File:TheBlueArk-GTAV-Logo.svg"
+  },
   "5/the-lab": {
     "path": "images/5/the-lab.png",
     "source": "https://gta.fandom.com/wiki/File:TheLab-GTAV-Logo.svg"
@@ -202,10 +214,6 @@
   "5/the-lowdown-91-1": {
     "path": "images/5/the-lowdown-91-1.png",
     "source": "https://gta.fandom.com/wiki/File:TheLowdown91.1-GTAV-Logo.svg"
-  },
-  "5/the-music-locker": {
-    "path": "images/5/the-music-locker.png",
-    "source": "https://gta.fandom.com/wiki/File:TheMusicLocker-GTAO-Logo.svg"
   },
   "5/vinewood-boulevard-radio": {
     "path": "images/5/vinewood-boulevard-radio.png",
