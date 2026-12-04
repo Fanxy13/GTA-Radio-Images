@@ -27,6 +27,7 @@ const logoUrl = (id) => `${BASE}${id}.png`;   // logoUrl('3/chat')
 - `3/head` is the in-game building texture (background removed).
 - `lcs/kjah` keeps its black square: it is part of the badge (leaves and stripes).
 - `4/the_vibe` is a hand-made image: its source is `scripts/custom/the_vibe.png`.
+- `5/*` (GTA V and GTA Online stations) have provisional ids until they are matched with the API ids; all of them are rendered from the wiki's SVG logos.
 - `lcs/lips` and `vcs/flash|vcpr|vrock|wave` reuse the logo of the same station from the earlier game.
 
 ## Regenerating
