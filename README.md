@@ -7,6 +7,7 @@ Keys are identical to the station ids of the radio API (`<game>/<station>`).
 images/3/chat.png
 images/4/liberty_rock.png
 images/sa/k-dst.png
+images/games/3.png     # game logos: 3, vc, sa, lcs, vcs, 4, 5
 images/manifest.json   # key -> { path, source }
 ```
 
@@ -28,6 +29,7 @@ const logoUrl = (id) => `${BASE}${id}.png`;   // logoUrl('3/chat')
 - `lcs/kjah` keeps its black square: it is part of the badge (leaves and stripes).
 - `4/the_vibe` is a hand-made image: its source is `scripts/custom/the_vibe.png`.
 - `5/*` are the GTA V / GTA Online stations, rendered from the wiki's SVG logos (`5/media-player` is a hand-drawn vector copy of the 128 px HUD icon; `5/music-locker-radio` is the square tile).
+- `games/*` are the game logos (`games/lcs` is cut out of the wiki's cover art with `scripts/extract_lcs_logo.py`; `games/vc` and `games/vcs` come from small wiki files and are a bit softer).
 - `lcs/lips` and `vcs/flash|vcpr|vrock|wave` reuse the logo of the same station from the earlier game.
 
 ## Regenerating

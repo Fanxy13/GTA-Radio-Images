@@ -72,6 +72,15 @@
   "5/west-coast-classics": "WestCoastClassics-GTAV-Logo.svg",
   "5/west-coast-talk-radio": "WCTR-GTAV-Logo.svg",
   "5/worldwide-fm": "WorldwideFM-GTAV-Logo.svg",
+  "games/3": "Logo-GTAIII.png",
+  "games/4": "GTAIV-Logo-IV.png",
+  "games/5": "GTAV-Logo.png",
+  "games/lcs": {
+    "custom": "scripts/custom/lcs_logo.png"
+  },
+  "games/sa": "Logo-GTASA.png",
+  "games/vc": "Logo-GTAVC.png",
+  "games/vcs": "Logo-GTAVCS.png",
   "lcs/double": "DoubleClefFM-GTALCS-Logo.svg",
   "lcs/flash": "FlashbackFM-GTALCS-Logo.png",
   "lcs/head": "HeadRadio-GTALCS-Logo.png",
