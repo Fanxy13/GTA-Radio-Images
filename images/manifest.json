@@ -231,6 +231,34 @@
     "path": "images/5/worldwide-fm.png",
     "source": "https://gta.fandom.com/wiki/File:WorldwideFM-GTAV-Logo.svg"
   },
+  "games/3": {
+    "path": "images/games/3.png",
+    "source": "https://gta.fandom.com/wiki/File:Logo-GTAIII.png"
+  },
+  "games/4": {
+    "path": "images/games/4.png",
+    "source": "https://gta.fandom.com/wiki/File:GTAIV-Logo-IV.png"
+  },
+  "games/5": {
+    "path": "images/games/5.png",
+    "source": "https://gta.fandom.com/wiki/File:GTAV-Logo.png"
+  },
+  "games/lcs": {
+    "path": "images/games/lcs.png",
+    "source": "custom"
+  },
+  "games/sa": {
+    "path": "images/games/sa.png",
+    "source": "https://gta.fandom.com/wiki/File:Logo-GTASA.png"
+  },
+  "games/vc": {
+    "path": "images/games/vc.png",
+    "source": "https://gta.fandom.com/wiki/File:Logo-GTAVC.png"
+  },
+  "games/vcs": {
+    "path": "images/games/vcs.png",
+    "source": "https://gta.fandom.com/wiki/File:Logo-GTAVCS.png"
+  },
   "lcs/double": {
     "path": "images/lcs/double.png",
     "source": "https://gta.fandom.com/wiki/File:DoubleClefFM-GTALCS-Logo.svg"
