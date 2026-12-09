@@ -25,6 +25,7 @@ const logoUrl = (id) => `${BASE}${id}.png`;   // logoUrl('3/chat')
 ## Notes
 
 - All logos are transparent PNGs. SVG sources are rendered crisp, small raster sources are upscaled with smoothing and sharpening.
+- Every logo is clearly visible on a white background: translucent parts are solidified, and logos whose outer edge is almost white (e.g. `5/los-santos-rock-radio`, `sa/radio-x`, `vc/flash`) get a thin dark outline (`make_visible_on_white` in `scripts/fetch_logos.py`).
 - `3/head` is the in-game building texture (background removed).
 - `lcs/kjah` keeps its black square: it is part of the badge (leaves and stripes).
 - `4/the_vibe` is a hand-made image: its source is `scripts/custom/the_vibe.png`.
