@@ -137,6 +137,49 @@ def to_square_png(data, is_svg, bg=None, tol=40):
     return canvas
 
 
+# ------------------------------------------------------- visible on white
+OUTLINE = 5                   # px, dark stroke added to logos whose edge disappears on white
+OUTLINE_RGB = (20, 20, 24)
+
+
+def _on_white_min(arr):
+    al = arr[..., 3:4] / 255.0
+    return (arr[..., :3] * al + 255 * (1 - al)).min(axis=2) / 255.0, al[..., 0]
+
+
+def edge_faint_share(img):
+    """Share of the outer silhouette that is almost white on a white page."""
+    arr = np.array(img).astype(float)
+    lum, al = _on_white_min(arr)
+    outside = al < 0.08
+    lab, _ = ndi.label(outside)
+    border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    outer = np.isin(lab, list(border))
+    boundary = (al > 0.5) & ndi.binary_dilation(outer, iterations=2)
+    return float((boundary & (lum > 0.72)).sum()) / max(int(boundary.sum()), 1)
+
+
+def make_visible_on_white(img):
+    """1) translucent parts (alpha < 0.5) become solid, 2) logos whose edge is nearly
+    white get a thin dark outline (like the black outline of the GTA logos)."""
+    arr = np.array(img).astype(float)
+    al = arr[..., 3] / 255.0
+    present = al > 0.08
+    if present.any() and ((al < 0.5) & present).sum() / present.sum() > 0.10:
+        arr[..., 3] = np.clip(al * 3.0, 0, 1) * 255
+        img = Image.fromarray(arr.astype(np.uint8), "RGBA")
+    if edge_faint_share(img) <= 0.20:
+        return img
+    arr = np.array(img).astype(float)
+    a = arr[..., 3] / 255.0
+    d = ndi.distance_transform_edt(a < 0.5)                  # distance to the logo
+    oa = np.clip(OUTLINE + 0.5 - d, 0, 1)                    # anti-aliased ring around it
+    out_a = a + oa * (1 - a)
+    ol = np.array(OUTLINE_RGB, float)
+    rgb = (arr[..., :3] * a[..., None] + ol * (oa * (1 - a))[..., None]) / np.maximum(out_a, 1e-6)[..., None]
+    return Image.fromarray(np.dstack([rgb, out_a * 255]).astype(np.uint8), "RGBA")
+
+
 def main():
     cache = None
     if "--cache" in sys.argv:
@@ -167,7 +210,8 @@ def main():
         rel = f"images/{key}.png"
         dest = os.path.join(ROOT, rel)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
-        to_square_png(data, fname.lower().endswith(".svg"), cfg.get("bg"), cfg.get("tol", 40)).save(dest, optimize=True)
+        img = to_square_png(data, fname.lower().endswith(".svg"), cfg.get("bg"), cfg.get("tol", 40))
+        make_visible_on_white(img).save(dest, optimize=True)
         manifest[key] = {"path": rel, "source": source}
     json.dump(manifest, open(os.path.join(ROOT, "images", "manifest.json"), "w"), indent=2, sort_keys=True)
     print(f"ok: {len(manifest)}  missing: {missing}")
