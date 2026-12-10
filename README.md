@@ -31,7 +31,7 @@ const logoUrl = (id) => `${BASE}${id}.png`;   // logoUrl('3/chat')
 - `4/the_vibe` is a hand-made image: its source is `scripts/custom/the_vibe.png`.
 - `5/*` are the GTA V / GTA Online stations, rendered from the wiki's SVG logos (`5/media-player` is a hand-drawn vector copy of the 128 px HUD icon; `5/music-locker-radio` is the square tile).
 - `games/*` are the game logos (`games/lcs` is cut out of the wiki's cover art with `scripts/extract_lcs_logo.py`; `games/vc` and `games/vcs` come from small wiki files and are a bit softer).
-- `lcs/lips` and `vcs/flash|vcpr|vrock|wave` reuse the logo of the same station from the earlier game.
+- `lcs/lips` and `vcs/flash|vcpr|vrock|wave` reuse the logo of the same station from the earlier game. Because those logos are identical in two games, both versions (`3/lips`, `lcs/lips`, `vc|vcs/flash`, `vcpr`, `vrock`, `wave`) carry the game's logo on a small white card in the bottom-right corner (`"badge": true` in `scripts/logo-map.json`; `manifest.json` lists it as `badge`).
 
 ## Regenerating
 

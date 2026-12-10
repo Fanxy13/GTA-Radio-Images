@@ -24,6 +24,7 @@
     "source": "https://gta.fandom.com/wiki/File:K-JahRadio-GTAIII-Logo.svg"
   },
   "3/lips": {
+    "badge": "images/games/3.png",
     "path": "images/3/lips.png",
     "source": "https://gta.fandom.com/wiki/File:Lips106.png"
   },
@@ -284,6 +285,7 @@
     "source": "https://gta.fandom.com/wiki/File:TheLibertyJam-GTALCS-LogoSpotify.jpg"
   },
   "lcs/lips": {
+    "badge": "images/games/lcs.png",
     "path": "images/lcs/lips.png",
     "source": "https://gta.fandom.com/wiki/File:Lips106.png"
   },
@@ -356,6 +358,7 @@
     "source": "https://gta.fandom.com/wiki/File:Fever105-GTAVC-Logo.png"
   },
   "vc/flash": {
+    "badge": "images/games/vc.png",
     "path": "images/vc/flash.png",
     "source": "https://gta.fandom.com/wiki/File:FlashFM-GTAVC-Logo.png"
   },
@@ -364,14 +367,17 @@
     "source": "https://gta.fandom.com/wiki/File:KChat-GTAVC-Logo.svg"
   },
   "vc/vcpr": {
+    "badge": "images/games/vc.png",
     "path": "images/vc/vcpr.png",
     "source": "https://gta.fandom.com/wiki/File:ViceCityPublicRadio-GTAVC-Logo.svg"
   },
   "vc/vrock": {
+    "badge": "images/games/vc.png",
     "path": "images/vc/vrock.png",
     "source": "https://gta.fandom.com/wiki/File:V-Rock-GTAVC-Logo.svg"
   },
   "vc/wave": {
+    "badge": "images/games/vc.png",
     "path": "images/vc/wave.png",
     "source": "https://gta.fandom.com/wiki/File:Wave103-GTAVC-Logo.svg"
   },
@@ -388,6 +394,7 @@
     "source": "https://gta.fandom.com/wiki/File:RadioEspantoso-GTAVCS-Logo.png"
   },
   "vcs/flash": {
+    "badge": "images/games/vcs.png",
     "path": "images/vcs/flash.png",
     "source": "https://gta.fandom.com/wiki/File:FlashFM-GTAVC-Logo.png"
   },
@@ -404,14 +411,17 @@
     "source": "https://gta.fandom.com/wiki/File:VCFL-GTAVCS-Logo.svg"
   },
   "vcs/vcpr": {
+    "badge": "images/games/vcs.png",
     "path": "images/vcs/vcpr.png",
     "source": "https://gta.fandom.com/wiki/File:ViceCityPublicRadio-GTAVC-Logo.svg"
   },
   "vcs/vrock": {
+    "badge": "images/games/vcs.png",
     "path": "images/vcs/vrock.png",
     "source": "https://gta.fandom.com/wiki/File:V-Rock-GTAVC-Logo.svg"
   },
   "vcs/wave": {
+    "badge": "images/games/vcs.png",
     "path": "images/vcs/wave.png",
     "source": "https://gta.fandom.com/wiki/File:Wave103-GTAVC-Logo.svg"
   }

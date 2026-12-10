@@ -11,6 +11,8 @@ logo-map.json values:
   {"file": "File.png", "bg": "black"}         wiki file + remove background
   {"custom": "scripts/custom/x.png", ...}     local source file
   bg: "black" | "head"  (flood-fill from the border, see remove_bg), tol: black threshold (default 40)
+  badge: true  adds the game's logo (images/games/<game>.png) on a small white card in the
+               bottom-right corner; used for stations whose logo is identical in two games
 
 Usage: pip install pillow cairosvg numpy scipy opencv-python-headless
        python3 scripts/fetch_logos.py [--cache DIR]
@@ -20,7 +22,7 @@ import io, json, os, sys, time, urllib.parse, urllib.request
 import cairosvg
 import cv2
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as ndi
 
 SIZE = 512      # output is SIZE x SIZE
@@ -180,6 +182,29 @@ def make_visible_on_white(img):
     return Image.fromarray(np.dstack([rgb, out_a * 255]).astype(np.uint8), "RGBA")
 
 
+BADGE = 0.36        # card size relative to the canvas
+BADGE_MARGIN = 8    # px between card and canvas edge (room for the shadow)
+
+
+def add_game_badge(img, game_img):
+    """Put the game logo on a white rounded card in the bottom-right corner."""
+    S, k = img.width, 4                                   # k: supersampling for smooth corners
+    c = round(S * BADGE); x0 = y0 = S - c - BADGE_MARGIN; r = round(c * 0.16)
+    out = img.copy()
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + 4, x0 + c, y0 + c + 4], r, fill=(0, 0, 0, 72))
+    out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5)))
+    card = Image.new("RGBA", (c * k, c * k), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
+    d.rounded_rectangle([0, 0, c * k - 1, c * k - 1], r * k, fill=(0, 0, 0, 30))           # thin edge
+    d.rounded_rectangle([3 * k, 3 * k, c * k - 1 - 3 * k, c * k - 1 - 3 * k], (r - 3) * k, fill=(255, 255, 255, 255))
+    card = card.resize((c, c), Image.LANCZOS)
+    pad = round(c * 0.065)
+    g = game_img.convert("RGBA").resize((c - 2 * pad, c - 2 * pad), Image.LANCZOS)
+    card.alpha_composite(g, (pad, pad))
+    out.alpha_composite(card, (x0, y0))
+    return out
+
+
 def main():
     cache = None
     if "--cache" in sys.argv:
@@ -213,6 +238,13 @@ def main():
         img = to_square_png(data, fname.lower().endswith(".svg"), cfg.get("bg"), cfg.get("tol", 40))
         make_visible_on_white(img).save(dest, optimize=True)
         manifest[key] = {"path": rel, "source": source}
+    for key, cfg in norm.items():                         # after all games/* logos exist
+        if cfg.get("badge") and key in manifest:
+            game = key.split("/")[0]
+            dest = os.path.join(ROOT, manifest[key]["path"])
+            gimg = Image.open(os.path.join(ROOT, "images", "games", game + ".png"))
+            add_game_badge(Image.open(dest).convert("RGBA"), gimg).save(dest, optimize=True)
+            manifest[key]["badge"] = f"images/games/{game}.png"
     json.dump(manifest, open(os.path.join(ROOT, "images", "manifest.json"), "w"), indent=2, sort_keys=True)
     print(f"ok: {len(manifest)}  missing: {missing}")
 
