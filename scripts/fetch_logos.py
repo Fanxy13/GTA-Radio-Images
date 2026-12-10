@@ -182,7 +182,7 @@ def make_visible_on_white(img):
     return Image.fromarray(np.dstack([rgb, out_a * 255]).astype(np.uint8), "RGBA")
 
 
-BADGE = 0.46        # card size relative to the canvas
+BADGE = 0.36        # card size relative to the canvas
 BADGE_MARGIN = 8    # px between card and canvas edge (room for the shadow)
 
 
