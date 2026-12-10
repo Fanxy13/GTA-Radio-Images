@@ -8,7 +8,10 @@
     "bg": "head"
   },
   "3/kjah": "K-JahRadio-GTAIII-Logo.svg",
-  "3/lips": "Lips106.png",
+  "3/lips": {
+    "file": "Lips106.png",
+    "badge": true
+  },
   "3/msx": "MSXFM-GTAIII-Logo.svg",
   "3/rise": "RiseFM-GTAIII-Logo.png",
   "4/afro_beat": "InternationalFunk99-GTAIV-Logo.png",
@@ -90,7 +93,10 @@
     "file": "TheLibertyJam-GTALCS-LogoSpotify.jpg",
     "bg": "black"
   },
-  "lcs/lips": "Lips106.png",
+  "lcs/lips": {
+    "file": "Lips106.png",
+    "badge": true
+  },
   "lcs/msx": "MSX98-GTALCS-Logo.png",
   "lcs/mundo": "RadioDelMundo-GTALCS-Logo.png",
   "lcs/rise": "RiseFM-GTALCS-Logo.png",
@@ -108,19 +114,43 @@
   "vc/emotion": "Emotion98.3-GTAVC-Logo.svg",
   "vc/espant": "RadioEspantoso-GTAVC-Logo.svg",
   "vc/fever": "Fever105-GTAVC-Logo.png",
-  "vc/flash": "FlashFM-GTAVC-Logo.png",
+  "vc/flash": {
+    "file": "FlashFM-GTAVC-Logo.png",
+    "badge": true
+  },
   "vc/kchat": "KChat-GTAVC-Logo.svg",
-  "vc/vcpr": "ViceCityPublicRadio-GTAVC-Logo.svg",
-  "vc/vrock": "V-Rock-GTAVC-Logo.svg",
-  "vc/wave": "Wave103-GTAVC-Logo.svg",
+  "vc/vcpr": {
+    "file": "ViceCityPublicRadio-GTAVC-Logo.svg",
+    "badge": true
+  },
+  "vc/vrock": {
+    "file": "V-Rock-GTAVC-Logo.svg",
+    "badge": true
+  },
+  "vc/wave": {
+    "file": "Wave103-GTAVC-Logo.svg",
+    "badge": true
+  },
   "vc/wild": "WildstylePirateRadio-GTAVC-Logo.png",
   "vcs/emotion": "Emotion98.3-GTAVCS-Logo.png",
   "vcs/espant": "RadioEspantoso-GTAVCS-Logo.png",
-  "vcs/flash": "FlashFM-GTAVC-Logo.png",
+  "vcs/flash": {
+    "file": "FlashFM-GTAVC-Logo.png",
+    "badge": true
+  },
   "vcs/fresh": "FreshFM-GTAVCS-Logo.svg",
   "vcs/paradise": "ParadiseFM-GTAVCS-Logo.svg",
   "vcs/vcfl": "VCFL-GTAVCS-Logo.svg",
-  "vcs/vcpr": "ViceCityPublicRadio-GTAVC-Logo.svg",
-  "vcs/vrock": "V-Rock-GTAVC-Logo.svg",
-  "vcs/wave": "Wave103-GTAVC-Logo.svg"
+  "vcs/vcpr": {
+    "file": "ViceCityPublicRadio-GTAVC-Logo.svg",
+    "badge": true
+  },
+  "vcs/vrock": {
+    "file": "V-Rock-GTAVC-Logo.svg",
+    "badge": true
+  },
+  "vcs/wave": {
+    "file": "Wave103-GTAVC-Logo.svg",
+    "badge": true
+  }
 }
