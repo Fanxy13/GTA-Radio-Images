@@ -12,7 +12,8 @@ logo-map.json values:
   {"custom": "scripts/custom/x.png", ...}     local source file
   bg: "black" | "head"  (flood-fill from the border, see remove_bg), tol: black threshold (default 40)
   badge: true  adds the game's logo (images/games/<game>.png) on a small white card in the
-               bottom-right corner; used for stations whose logo is identical in two games
+               bottom-right corner (the station logo is moved/scaled so the card covers nothing);
+               used for stations whose logo is identical in two games
 
 Usage: pip install pillow cairosvg numpy scipy opencv-python-headless
        python3 scripts/fetch_logos.py [--cache DIR]
@@ -186,11 +187,38 @@ BADGE = 0.36        # card size relative to the canvas
 BADGE_MARGIN = 8    # px between card and canvas edge (room for the shadow)
 
 
+BADGE_GAP = 14      # px kept free between the station logo and the card
+
+
+def _fit_beside_card(img, card_box):
+    """Scale/shift the station logo as little as possible so that it does not touch the card."""
+    S = img.width
+    logo = img.crop(img.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
+    w, h = logo.size
+    x0, y0, x1, y1 = card_box
+    for f in np.arange(1.0, 0.45, -0.02):
+        sc = f * (S - 2 * PAD) / max(w, h)
+        lw, lh = max(1, round(w * sc)), max(1, round(h * sc))
+        small = logo.resize((lw, lh), Image.LANCZOS)
+        a = ndi.binary_dilation(np.asarray(small.getchannel("A")) > 24, iterations=BADGE_GAP)
+        cx, cy = (S - lw) / 2, (S - lh) / 2
+        cands = sorted(((x, y) for x in range(PAD, S - PAD - lw + 1, 4) for y in range(PAD, S - PAD - lh + 1, 4)),
+                       key=lambda p: (p[0] - cx) ** 2 + (p[1] - cy) ** 2)
+        for x, y in cands or [(round(cx), round(cy))]:
+            sub = a[max(0, y0 - y):max(0, y1 - y), max(0, x0 - x):max(0, x1 - x)]
+            if not sub.any():
+                out = Image.new("RGBA", img.size, (0, 0, 0, 0))
+                out.alpha_composite(small, (x, y))
+                return out
+    return img
+
+
 def add_game_badge(img, game_img):
-    """Put the game logo on a white rounded card in the bottom-right corner."""
+    """Put the game logo on a white rounded card in the bottom-right corner,
+    with the station logo moved/scaled so the card covers nothing."""
     S, k = img.width, 4                                   # k: supersampling for smooth corners
     c = round(S * BADGE); x0 = y0 = S - c - BADGE_MARGIN; r = round(c * 0.16)
-    out = img.copy()
+    out = _fit_beside_card(img, (x0, y0, x0 + c, y0 + c))
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + 4, x0 + c, y0 + c + 4], r, fill=(0, 0, 0, 72))
     out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5)))
