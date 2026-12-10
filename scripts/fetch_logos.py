@@ -12,7 +12,8 @@ logo-map.json values:
   {"custom": "scripts/custom/x.png", ...}     local source file
   bg: "black" | "head"  (flood-fill from the border, see remove_bg), tol: black threshold (default 40)
   badge: true  adds the game's logo (images/games/<game>.png) on a small white card in the
-               bottom-right corner; used for stations whose logo is identical in two games
+               bottom-right corner, kept away from the edges;
+               used for stations whose logo is identical in two games
 
 Usage: pip install pillow cairosvg numpy scipy opencv-python-headless
        python3 scripts/fetch_logos.py [--cache DIR]
@@ -183,11 +184,12 @@ def make_visible_on_white(img):
 
 
 BADGE = 0.36        # card size relative to the canvas
-BADGE_MARGIN = 8    # px between card and canvas edge (room for the shadow)
+BADGE_MARGIN = 36   # px between card and canvas edge, so rounded or cropped tiles never cut it
 
 
 def add_game_badge(img, game_img):
-    """Put the game logo on a white rounded card in the bottom-right corner."""
+    """Put the game logo on a white rounded card near the bottom-right corner,
+    slightly over the station logo and well away from the edges."""
     S, k = img.width, 4                                   # k: supersampling for smooth corners
     c = round(S * BADGE); x0 = y0 = S - c - BADGE_MARGIN; r = round(c * 0.16)
     out = img.copy()
