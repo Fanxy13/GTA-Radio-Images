@@ -16,7 +16,8 @@ logo-map.json values:
                used for stations whose logo is identical in two games
 
 Usage: pip install pillow cairosvg numpy scipy opencv-python-headless
-       python3 scripts/fetch_logos.py [--cache DIR]
+       python3 scripts/fetch_logos.py [--cache DIR] [--only 6/,games/6]
+--only rebuilds just the keys with these prefixes and keeps all other images and manifest entries.
 """
 import io, json, os, sys, time, urllib.parse, urllib.request
 
@@ -71,7 +72,30 @@ def _flood_mask(cand):
     return np.isin(lab, list(border))
 
 
+def _cut_lettering(img, size=1024):
+    """Lettering with a white contour and a dark outer stroke on a busy background
+    (6/mudclub): keep the white contour, fill it, grow it by the stroke width."""
+    big = cv2.resize(np.array(img.convert("RGB")), (size, size), interpolation=cv2.INTER_LANCZOS4)
+    hsv = cv2.cvtColor(big, cv2.COLOR_RGB2HSV)
+    white = (hsv[..., 1] < 110) & (hsv[..., 2] > 185)
+    lab, n = ndi.label(white)
+    keep = np.isin(lab, 1 + np.flatnonzero(ndi.sum(white, lab, range(1, n + 1)) > 300))
+    ellipse = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))
+    m = cv2.morphologyEx(keep.astype(np.uint8), cv2.MORPH_CLOSE, ellipse(17))
+    m = cv2.dilate(ndi.binary_fill_holes(m).astype(np.uint8), ellipse(25))
+    alpha = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.2)
+    alpha = np.clip((alpha - 0.5) * 1.8 + 0.5, 0, 1)
+    return Image.fromarray(np.dstack([big, (alpha * 255).astype(np.uint8)]), "RGBA")
+
+
 def remove_bg(img, mode, tol=40):
+    if mode == "lettering":
+        return _cut_lettering(img)
+    if mode == "ink":        # black artwork on a bright gradient (6/vault)
+        value = np.array(img.convert("RGB")).max(axis=2).astype(np.float32)
+        alpha = (np.clip((150 - value) / 90, 0, 1) * 255).astype(np.uint8)
+        black = np.zeros(value.shape + (3,), np.uint8)
+        return Image.fromarray(np.dstack([black, alpha]), "RGBA")
     a = np.array(img.convert("RGB")).astype(np.int32)
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
     if mode == "black":
@@ -214,8 +238,12 @@ def main():
         os.makedirs(cache, exist_ok=True)
     mapping = json.load(open(os.path.join(HERE, "logo-map.json")))
     norm = {k: (v if isinstance(v, dict) else {"file": v}) for k, v in mapping.items()}
-    urls = image_urls(sorted({v["file"] for v in norm.values() if "file" in v}))
     manifest, missing = {}, []
+    if "--only" in sys.argv:
+        only = tuple(sys.argv[sys.argv.index("--only") + 1].split(","))
+        norm = {k: v for k, v in norm.items() if k.startswith(only)}
+        manifest = json.load(open(os.path.join(ROOT, "images", "manifest.json")))
+    urls = image_urls(sorted({v["file"] for v in norm.values() if "file" in v}))
     for key, cfg in norm.items():
         if "custom" in cfg:
             data = open(os.path.join(ROOT, cfg["custom"]), "rb").read()

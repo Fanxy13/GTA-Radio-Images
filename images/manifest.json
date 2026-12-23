@@ -232,6 +232,106 @@
     "path": "images/5/worldwide-fm.png",
     "source": "https://gta.fandom.com/wiki/File:WorldwideFM-GTAV-Logo.svg"
   },
+  "6/afrobank": {
+    "path": "images/6/afrobank.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_afrobank_fm.png"
+  },
+  "6/backcountry": {
+    "path": "images/6/backcountry.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_back_country.png"
+  },
+  "6/chamber": {
+    "path": "images/6/chamber.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_the_chamber.png"
+  },
+  "6/circoloco": {
+    "path": "images/6/circoloco.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_circoloco.png"
+  },
+  "6/cocoteo": {
+    "path": "images/6/cocoteo.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_cocoteo_fm.png"
+  },
+  "6/dirtysouth": {
+    "path": "images/6/dirtysouth.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_dirty_south_classics.png"
+  },
+  "6/emotion": {
+    "path": "images/6/emotion.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_emotion.png"
+  },
+  "6/flash": {
+    "path": "images/6/flash.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_flash_fm.png"
+  },
+  "6/gloriana": {
+    "path": "images/6/gloriana.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_gloriana_blues.png"
+  },
+  "6/honey": {
+    "path": "images/6/honey.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_honey_fm.png"
+  },
+  "6/jazz": {
+    "path": "images/6/jazz.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_leonida_jazz.png"
+  },
+  "6/kaleidoscope": {
+    "path": "images/6/kaleidoscope.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_kaleidoscope.png"
+  },
+  "6/laola": {
+    "path": "images/6/laola.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_la_ola.png"
+  },
+  "6/mudclub": {
+    "path": "images/6/mudclub.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_mudclub.png"
+  },
+  "6/onu": {
+    "path": "images/6/onu.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_on_u.png"
+  },
+  "6/sniper": {
+    "path": "images/6/sniper.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_laperle.jpg"
+  },
+  "6/stockyard": {
+    "path": "images/6/stockyard.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_stockyard_fm.png"
+  },
+  "6/symphony": {
+    "path": "images/6/symphony.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_symphony_fm.png"
+  },
+  "6/vault": {
+    "path": "images/6/vault.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_thevault.jpg"
+  },
+  "6/vcrr": {
+    "path": "images/6/vcrr.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_vcrr.png"
+  },
+  "6/vicecity": {
+    "path": "images/6/vicecity.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_vice_city_fm.png"
+  },
+  "6/vrock": {
+    "path": "images/6/vrock.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_v_rock.png"
+  },
+  "6/wipe": {
+    "path": "images/6/wipe.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_the_wipe.png"
+  },
+  "6/wktt": {
+    "path": "images/6/wktt.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_wktt.png"
+  },
+  "6/worldwide": {
+    "path": "images/6/worldwide.png",
+    "source": "https://gta.fandom.com/wiki/File:Radio_worldwide_fm.png"
+  },
   "games/3": {
     "path": "images/games/3.png",
     "source": "https://gta.fandom.com/wiki/File:Logo-GTAIII.png"
@@ -243,6 +343,10 @@
   "games/5": {
     "path": "images/games/5.png",
     "source": "https://gta.fandom.com/wiki/File:GTAV-Logo.png"
+  },
+  "games/6": {
+    "path": "images/games/6.png",
+    "source": "https://gta.fandom.com/wiki/File:Logo-GTAVI.png"
   },
   "games/lcs": {
     "path": "images/games/lcs.png",
