@@ -152,5 +152,37 @@
   "vcs/wave": {
     "file": "Wave103-GTAVC-Logo.svg",
     "badge": true
-  }
+  },
+  "6/afrobank": "Radio_afrobank_fm.png",
+  "6/backcountry": "Radio_back_country.png",
+  "6/chamber": "Radio_the_chamber.png",
+  "6/circoloco": "Radio_circoloco.png",
+  "6/cocoteo": "Radio_cocoteo_fm.png",
+  "6/dirtysouth": "Radio_dirty_south_classics.png",
+  "6/emotion": "Radio_emotion.png",
+  "6/flash": "Radio_flash_fm.png",
+  "6/gloriana": "Radio_gloriana_blues.png",
+  "6/honey": "Radio_honey_fm.png",
+  "6/jazz": "Radio_leonida_jazz.png",
+  "6/kaleidoscope": "Radio_kaleidoscope.png",
+  "6/laola": "Radio_la_ola.png",
+  "6/mudclub": {
+    "file": "Radio_mudclub.png",
+    "bg": "lettering"
+  },
+  "6/onu": "Radio_on_u.png",
+  "6/sniper": "Radio_laperle.jpg",
+  "6/stockyard": "Radio_stockyard_fm.png",
+  "6/symphony": "Radio_symphony_fm.png",
+  "6/vault": {
+    "file": "Radio_thevault.jpg",
+    "bg": "ink"
+  },
+  "6/vcrr": "Radio_vcrr.png",
+  "6/vicecity": "Radio_vice_city_fm.png",
+  "6/vrock": "Radio_v_rock.png",
+  "6/wipe": "Radio_the_wipe.png",
+  "6/wktt": "Radio_wktt.png",
+  "6/worldwide": "Radio_worldwide_fm.png",
+  "games/6": "Logo-GTAVI.png"
 }
